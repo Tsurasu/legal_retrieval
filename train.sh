@@ -1,0 +1,36 @@
+torchrun --nproc_per_node=1 \
+    -m FlagEmbedding.finetune.embedder.encoder_only.m3 \
+    --model_name_or_path /home/pndtuan/finetune_retrieval/Vietnamese_Embedding_v2 \
+    --cache_dir cache/model \
+    --train_data ft-data/training_with_hn.jsonl \
+    --cache_path cache/data \
+    --train_group_size 5 \
+    --query_max_len 128 \
+    --passage_max_len 768 \
+    --pad_to_multiple_of 8 \
+    --same_dataset_within_batch True \
+    --query_instruction_for_retrieval 'Tìm kiếm các điều khoản pháp luật có liên quan đến câu hỏi: ' \
+    --query_instruction_format '{}{}' \
+    --knowledge_distillation False \
+    --output_dir Vietnamese_Embedding_v2_finetune_v1_whn \
+    --overwrite_output_dir \
+    --learning_rate 1e-5 \
+    --num_train_epochs 2 \
+    --per_device_train_batch_size 3 \
+    --gradient_accumulation_steps 3 \
+    --dataloader_drop_last True \
+    --warmup_ratio 0.1 \
+    --gradient_checkpointing True \
+    --bf16 \
+    --logging_steps 10 \
+    --save_steps 100 \
+    --save_total_limit 1 \
+    --negatives_cross_device True \
+    --temperature 0.02 \
+    --sentence_pooling_method cls \
+    --normalize_embeddings True \
+    --unified_finetuning True \
+    --fix_encoder False \
+    --weight_decay 0.01 \
+    --lr_scheduler_type cosine \
+    --dataloader_num_workers 0 \
